@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <div class="card" style="max-width: 400px; margin: 40px auto;">
+        <h2>Вход</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="width: 100%; margin-top: 10px;">Войти</button>
+        </form>
+        <p style="margin-top: 15px; text-align: center;">
+            <a href="{% url 'register' %}" style="color: var(--teal);">Еще не зарегистрированы? Регистрация</a>
+        </p>
+    </div>
+{% endblock %}
