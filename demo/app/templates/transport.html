@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <h1>Наш транспорт</h1>
+    <div class="grid">
+        {% for t in transports %}
+            <div class="card">
+                {% if t.image %}
+                    <img src="{{ t.image.url }}" alt="{{ t.name }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
+                {% else %}
+                    <img src="{% static 'images/катер.jpg' %}" alt="Транспорт" style="width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 10px;">
+                {% endif %}
+                
+                <h3>{{ t.name }}</h3>
+                <p style="color: var(--gray);">{{ t.get_transport_type_display }}</p>
+                <a href="{% url 'profile' %}" class="btn" style="display: block; text-align: center; margin-top: 10px;">Забронировать</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

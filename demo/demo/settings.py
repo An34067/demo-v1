@@ -115,8 +115,6 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -128,3 +126,7 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'app.User'
+
+LOGIN_REDIRECT_URL = 'profile'
+
+STATIC_URL = '/static/'
